@@ -1,4 +1,9 @@
 services:
+  floci:
+    image: floci/floci:latest
+    ports:
+      - "127.0.0.1:4566:4566"
+
   sources:
     image: python:3.12-slim
     working_dir: /project
