@@ -1,0 +1,71 @@
+{
+  "counts": {
+    "financial_statement_rows": {
+      "sub": 6304,
+      "num": 3832977,
+      "tag": 84907,
+      "pre": 719346
+    },
+    "companyfacts_documents": 12,
+    "ticker_exchange_documents": 1,
+    "ticker_exchange_entries": 10338
+  },
+  "inputs": {
+    "2025q4.zip": {
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2025q4.zip",
+      "sha256": "2b36ac3850c022cf19edd882e31c3c453c7666677b9fdd2e1f7748fdb5768c6e"
+    },
+    "company_tickers_exchange.json": {
+      "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+      "sha256": "d32a0bdcf3627b78ad54445932ff5a2c8b680877a2414e3cf34dae57a2f357f1"
+    },
+    "companyfacts/CIK0000104169.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
+      "sha256": "05aff527f9a1343daa31292b3747885b9dc4dade59223c65e2e142698f9fe93b"
+    },
+    "companyfacts/CIK0000027419.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000027419.json",
+      "sha256": "d95c8313e8b4cd5355b753a1075c2831b3fe213abb307daff05fccabff7d879b"
+    },
+    "companyfacts/CIK0000909832.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json",
+      "sha256": "b675ced201b27ede2b0d26ca6fd873befe96a1afa9679339a2d0b964187dcdff"
+    },
+    "companyfacts/CIK0000354950.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000354950.json",
+      "sha256": "0aa535de219a99716dc9bdcf2d26a28598ef883137f770741042ded520bd546c"
+    },
+    "companyfacts/CIK0000060667.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000060667.json",
+      "sha256": "728985d8461419111c2bb51a7092f1c3e858910a505eee0f37ed4e2b857e5da2"
+    },
+    "companyfacts/CIK0000764478.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000764478.json",
+      "sha256": "52f9ef79c424bf8ef88e3549f393cfa678df923ba102c10ec42b52e04fe219ff"
+    },
+    "companyfacts/CIK0000056873.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000056873.json",
+      "sha256": "f960cd5977a109fbba07f6fbb5da02280c3c4b71e4f89e01f7e46bd4610fe1a0"
+    },
+    "companyfacts/CIK0000109198.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000109198.json",
+      "sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d"
+    },
+    "companyfacts/CIK0000745732.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000745732.json",
+      "sha256": "6310bb034c7b7b228799f757b5117d1e6a173af3ff6304b656e851f492ccfaf9"
+    },
+    "companyfacts/CIK0000029534.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000029534.json",
+      "sha256": "794f536d6c3b8838ad834903fe210c84fa3582f48d73dad012cf9147d64166b8"
+    },
+    "companyfacts/CIK0000935703.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000935703.json",
+      "sha256": "84f9eb2dbbfcc94e8c5229ced5bd5966a72b8db6c543470e9bb17cc6778464ef"
+    },
+    "companyfacts/CIK0000794367.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000794367.json",
+      "sha256": "fcbb039246fdd653de0425cef507a3e96080b6b8fd70721075e39aa41aa8391d"
+    }
+  }
+}
