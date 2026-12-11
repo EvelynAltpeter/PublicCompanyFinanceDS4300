@@ -23,7 +23,7 @@ ENDPOINT = os.getenv(
 )
 
 NOW = datetime.now(timezone.utc)
-DATE_LOADED = NOW.strftime("%Y-%m-%d")
+DATE_LOADED = os.getenv("DATE_LOADED") or NOW.strftime("%Y-%m-%d")
 
 s3 = boto3.client(
     "s3",
