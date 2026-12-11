@@ -56,3 +56,32 @@ SEC_USER_AGENT="Your Name your-email@northeastern.edu" python3 load_sources.py
 ```
 
 The script caches downloaded files in `data/` and writes the loaded database and count report to `output/sec_sources.sqlite` and `output/baseline.json`. A rebuild reuses cached files. Keep `data/` and `output/` outside Git. If the grading environment cannot reach SEC, supply the cached inputs separately in the same paths. The tracked `baseline_2026-12-08.json` records source URLs and SHA-256 fingerprints from the verified run. The Companyfacts and exchange endpoints update over time, so a fresh download can produce different hashes or listing counts.
+
+## Step 3 — Bronze Layer: Extract and Load
+
+All three datasets are extracted from the SQLite source database using `extract_sources.py` and uploaded to the S3-compatible storage provided by Floci.
+
+### Extraction strategy
+
+- Financial statement tables are exported as CSV files using streaming extraction to minimize memory usage.
+- Companyfacts documents are exported as individual JSON files, preserving their original nested structure.
+- The ticker and exchange directory is exported as a single JSON document.
+- No analytical transformations, filtering, normalization, or deduplication are performed during extraction.
+
+### Storage configuration
+
+Bucket: `ds4300-public-company-finance`
+
+Object naming convention: `raw/<dataset>/<date_loaded>/<filename>`
+
+Each dataset includes a manifest containing its source system, extraction timestamp, filenames, and source and extracted record counts.
+
+### Extraction results
+
+The December 11, 2026 extraction produced 20 S3 objects, including 17 data files and three manifests, totaling approximately 691.3 MiB. All extracted record counts matched the source-system baseline.
+
+### Idempotency
+
+The extraction process was executed twice on December 11, 2026, at approximately 13:05 and 13:14 EST. Both executions produced 20 objects totaling approximately 691.3 MiB.
+
+Deterministic object keys ensure that repeated same-day executions overwrite existing objects rather than create duplicate datasets.

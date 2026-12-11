@@ -12,3 +12,24 @@ services:
     environment:
       SEC_USER_AGENT: "${SEC_USER_AGENT:-}"
     command: ["python", "load_sources.py"]
+
+  extract:
+    image: python:3.12-slim
+    working_dir: /project
+    volumes:
+      - .:/project
+    environment:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL: http://floci:4566
+      S3_BUCKET: ds4300-public-company-finance
+    depends_on:
+      floci:
+        condition: service_healthy
+      sources:
+        condition: service_completed_successfully
+    command: >
+      sh -c "pip install -r requirements.txt &&
+      python extract_sources.py &&
+      python validate_bronze.py"
