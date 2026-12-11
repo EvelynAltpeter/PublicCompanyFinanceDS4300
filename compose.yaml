@@ -3,6 +3,8 @@ services:
     image: floci/floci:latest
     ports:
       - "127.0.0.1:4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
 
   sources:
     image: python:3.12-slim
