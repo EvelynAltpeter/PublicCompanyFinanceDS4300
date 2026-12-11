@@ -1,0 +1,42 @@
+{
+  "date_loaded": "2026-12-11",
+  "validated_at": "2026-12-11T18:18:16.919037+00:00",
+  "results": {
+    "sub": {
+      "expected": 6304,
+      "actual": 6304,
+      "passed": true
+    },
+    "num": {
+      "expected": 3832977,
+      "actual": 3832977,
+      "passed": true
+    },
+    "tag": {
+      "expected": 84907,
+      "actual": 84907,
+      "passed": true
+    },
+    "pre": {
+      "expected": 719346,
+      "actual": 719346,
+      "passed": true
+    },
+    "companyfacts_documents": {
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    "ticker_exchange_documents": {
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    "ticker_exchange_entries": {
+      "expected": 10338,
+      "actual": 10338,
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

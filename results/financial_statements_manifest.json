@@ -1,0 +1,31 @@
+{
+  "dataset": "financial_statements",
+  "source_system": "SQLite",
+  "source_database": "sec_sources.sqlite",
+  "extracted_at": "2026-12-11T18:17:46.796469+00:00",
+  "date_loaded": "2026-12-11",
+  "files": [
+    "raw/financial_statements/2026-12-11/sub.csv",
+    "raw/financial_statements/2026-12-11/num.csv",
+    "raw/financial_statements/2026-12-11/tag.csv",
+    "raw/financial_statements/2026-12-11/pre.csv"
+  ],
+  "record_counts": {
+    "sub": {
+      "source_rows": 6304,
+      "extracted_rows": 6304
+    },
+    "num": {
+      "source_rows": 3832977,
+      "extracted_rows": 3832977
+    },
+    "tag": {
+      "source_rows": 84907,
+      "extracted_rows": 84907
+    },
+    "pre": {
+      "source_rows": 719346,
+      "extracted_rows": 719346
+    }
+  }
+}

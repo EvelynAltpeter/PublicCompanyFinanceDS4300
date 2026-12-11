@@ -1,0 +1,16 @@
+{
+  "dataset": "ticker_exchange",
+  "source_system": "SQLite",
+  "source_database": "sec_sources.sqlite",
+  "extracted_at": "2026-12-11T18:17:46.796469+00:00",
+  "date_loaded": "2026-12-11",
+  "files": [
+    "raw/ticker_exchange/2026-12-11/company_tickers_exchange.json"
+  ],
+  "record_counts": {
+    "source_documents": 1,
+    "extracted_documents": 1,
+    "source_listings": 10338,
+    "extracted_listings": 10338
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "dataset": "companyfacts",
+  "source_system": "SQLite",
+  "source_database": "sec_sources.sqlite",
+  "extracted_at": "2026-12-11T18:17:46.796469+00:00",
+  "date_loaded": "2026-12-11",
+  "files": [
+    "raw/companyfacts/2026-12-11/CIK0000104169.json",
+    "raw/companyfacts/2026-12-11/CIK0000027419.json",
+    "raw/companyfacts/2026-12-11/CIK0000909832.json",
+    "raw/companyfacts/2026-12-11/CIK0000354950.json",
+    "raw/companyfacts/2026-12-11/CIK0000060667.json",
+    "raw/companyfacts/2026-12-11/CIK0000764478.json",
+    "raw/companyfacts/2026-12-11/CIK0000056873.json",
+    "raw/companyfacts/2026-12-11/CIK0000109198.json",
+    "raw/companyfacts/2026-12-11/CIK0000745732.json",
+    "raw/companyfacts/2026-12-11/CIK0000029534.json",
+    "raw/companyfacts/2026-12-11/CIK0000935703.json",
+    "raw/companyfacts/2026-12-11/CIK0000794367.json"
+  ],
+  "record_counts": {
+    "source_documents": 12,
+    "extracted_documents": 12
+  }
+}
