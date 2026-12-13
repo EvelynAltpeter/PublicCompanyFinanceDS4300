@@ -11,6 +11,35 @@ from pyspark import StorageLevel
 from pyspark.sql import SparkSession, Window, functions as F, types as T
 
 
+STATEMENT_COLUMNS = {
+    "sub": (
+        "adsh cik name sic countryba stprba cityba zipba bas1 bas2 baph "
+        "countryma stprma cityma zipma mas1 mas2 countryinc stprinc ein former "
+        "changed afs wksi fye form period fy fp filed accepted prevrpt detail "
+        "instance nciks aciks"
+    ).split(),
+    "num": "adsh tag version ddate qtrs uom segments coreg value footnote".split(),
+    "tag": "tag version custom abstract datatype iord crdr tlabel doc".split(),
+    "pre": "adsh report line stmt inpth rfile tag version plabel negating".split(),
+}
+
+
+def read_statement(spark, path, name):
+    # Preserve raw text until per-table casts can be validated.
+    schema = T.StructType([
+        T.StructField(column, T.StringType()) for column in STATEMENT_COLUMNS[name]
+    ])
+    return (
+        spark.read.schema(schema)
+        .option("header", True)
+        .option("enforceSchema", False)
+        .option("multiLine", True)
+        .option("escape", '"')
+        .option("mode", "FAILFAST")
+        .csv(path)
+    )
+
+
 def build_tables(spark, load_date, bucket, baseline, issuer_rows):
     bronze_root = f"s3a://{bucket}/raw"
     spark.sql("CREATE NAMESPACE IF NOT EXISTS glue.public_company_finance")
@@ -18,14 +47,7 @@ def build_tables(spark, load_date, bucket, baseline, issuer_rows):
     # Clean filings.
     sub_path = f"{bronze_root}/financial_statements/{load_date}/sub.csv"
 
-    sub_raw = (
-        spark.read
-        .option("header", True)
-        .option("multiLine", True)
-        .option("escape", '"')
-        .option("mode", "FAILFAST")
-        .csv(sub_path)
-    )
+    sub_raw = read_statement(spark, sub_path, "sub")
 
     sub_count = sub_raw.count()
     print(f"SUB rows: {sub_count:,}")
@@ -88,7 +110,18 @@ def build_tables(spark, load_date, bucket, baseline, issuer_rows):
     ticker_path = (
         f"{bronze_root}/ticker_exchange/{load_date}/company_tickers_exchange.json"
     )
-    ticker_raw = spark.read.option("multiLine", True).json(ticker_path)
+    # Positional SEC records mix numeric CIKs and text in the same array.
+    # Read each scalar as text, then normalize CIK, ticker and exchange below.
+    ticker_schema = T.StructType([
+        T.StructField("fields", T.ArrayType(T.StringType())),
+        T.StructField("data", T.ArrayType(T.ArrayType(T.StringType()))),
+    ])
+    ticker_raw = (
+        spark.read.schema(ticker_schema)
+        .option("multiLine", True)
+        .option("mode", "FAILFAST")
+        .json(ticker_path)
+    )
 
     assert ticker_raw.count() == baseline["ticker_exchange_documents"]
     assert ticker_raw.select("fields").first()[0] == [
@@ -210,14 +243,7 @@ def build_tables(spark, load_date, bucket, baseline, issuer_rows):
     # Clean the remaining statement tables.
     num_path = f"{bronze_root}/financial_statements/{load_date}/num.csv"
 
-    num_raw = (
-        spark.read
-        .option("header", True)
-        .option("multiLine", True)
-        .option("escape", '"')
-        .option("mode", "FAILFAST")
-        .csv(num_path)
-    )
+    num_raw = read_statement(spark, num_path, "num")
 
     num_raw_count = num_raw.count()
     print(f"Bronze NUM rows: {num_raw_count:,}")
@@ -270,14 +296,7 @@ def build_tables(spark, load_date, bucket, baseline, issuer_rows):
     ]:
         path = f"{bronze_root}/financial_statements/{load_date}/{name}.csv"
 
-        raw = (
-            spark.read
-            .option("header", True)
-            .option("multiLine", True)
-            .option("escape", '"')
-            .option("mode", "FAILFAST")
-            .csv(path)
-        )
+        raw = read_statement(spark, path, name)
         raw_count = raw.count()
         assert raw_count == baseline["financial_statement_rows"][name], f"{name}: got {raw_count:,} Bronze rows"
 
