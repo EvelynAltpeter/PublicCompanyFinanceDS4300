@@ -1,0 +1,23 @@
+[
+  {
+    "name": "inventory_by_exchange",
+    "named_query_id": "bf2ef23e-8ed2-4096-b1b2-737d66f0223d",
+    "query_execution_id": "6ec34ec0-9915-4f9e-91fc-2716d6680227",
+    "state": "SUCCEEDED",
+    "result_rows": 2
+  },
+  {
+    "name": "asset_growth_by_exchange",
+    "named_query_id": "c57e71f0-3bbc-4e07-b553-8b2d8f71be4a",
+    "query_execution_id": "6d2c308b-99cb-4b7b-9235-4f14b59e4108",
+    "state": "SUCCEEDED",
+    "result_rows": 2
+  },
+  {
+    "name": "retailer_growth_rankings",
+    "named_query_id": "748840bd-9dae-4237-8e2d-63f0d65c8122",
+    "query_execution_id": "cb81c4bd-f472-414d-ac96-d108d7101dfb",
+    "state": "SUCCEEDED",
+    "result_rows": 12
+  }
+]
