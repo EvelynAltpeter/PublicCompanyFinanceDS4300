@@ -3,8 +3,22 @@ services:
     image: floci/floci:nightly-11152026
     ports:
       - "127.0.0.1:4566:4566"
+    environment:
+      FLOCI_STORAGE_MODE: persistent
+      FLOCI_STORAGE_PERSISTENT_PATH: /data
+      FLOCI_SERVICES_ATHENA_DUCK_URL: http://duckdb:3000
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      - floci-data:/data
+    depends_on:
+      duckdb:
+        condition: service_started
+
+  duckdb:
+    image: floci/floci-duck:latest
+    environment:
+      FLOCI_DUCK_PORT: "3000"
+      FLOCI_DUCK_LOG: info
 
   sources:
     image: python:3.12-slim
@@ -64,3 +78,23 @@ services:
           aws --endpoint-url "$$AWS_ENDPOINT_URL" s3 mb s3://warehouse
         exec spark-submit /project/Build_Finance_Tables.py \
           --date "$$(cat /project/output/validated_bronze_date)"
+
+  serve:
+    image: python:3.12-slim
+    working_dir: /project
+    volumes:
+      - .:/project
+    environment:
+      AWS_ACCESS_KEY_ID: "000000000000"
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL: http://floci:4566
+      S3_BUCKET: ds4300-public-company-finance
+    depends_on:
+      transform:
+        condition: service_completed_successfully
+      floci:
+        condition: service_healthy
+    command: ["sh", "-ec", "pip install -r requirements.txt && python serve_athena.py"]
+volumes:
+  floci-data:

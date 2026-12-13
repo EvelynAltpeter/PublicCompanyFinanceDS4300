@@ -1,0 +1,202 @@
+{
+  "Name": "gold_retailer_financials",
+  "DatabaseName": "public_company_finance",
+  "CreateTime": "2026-12-13 19:48:24.191741+00:00",
+  "Retention": 0,
+  "StorageDescriptor": {
+    "Columns": [
+      {
+        "Name": "cik",
+        "Type": "string",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "0"
+        }
+      },
+      {
+        "Name": "ticker",
+        "Type": "string",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "1"
+        }
+      },
+      {
+        "Name": "adsh",
+        "Type": "string",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "2"
+        }
+      },
+      {
+        "Name": "period",
+        "Type": "date",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "3"
+        }
+      },
+      {
+        "Name": "filed",
+        "Type": "date",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "4"
+        }
+      },
+      {
+        "Name": "fy",
+        "Type": "int",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "5"
+        }
+      },
+      {
+        "Name": "fp",
+        "Type": "string",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "6"
+        }
+      },
+      {
+        "Name": "exchange",
+        "Type": "string",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "7"
+        }
+      },
+      {
+        "Name": "actual_period_end",
+        "Type": "date",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "8"
+        }
+      },
+      {
+        "Name": "total_assets",
+        "Type": "decimal(38,10)",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "9"
+        }
+      },
+      {
+        "Name": "inventory",
+        "Type": "decimal(38,10)",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "10"
+        }
+      },
+      {
+        "Name": "prior_period",
+        "Type": "date",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "11"
+        }
+      },
+      {
+        "Name": "prior_assets",
+        "Type": "decimal(38,10)",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "12"
+        }
+      },
+      {
+        "Name": "prior_accession",
+        "Type": "string",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "13"
+        }
+      },
+      {
+        "Name": "prior_filed",
+        "Type": "date",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "14"
+        }
+      },
+      {
+        "Name": "assets_status",
+        "Type": "string",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "15"
+        }
+      },
+      {
+        "Name": "inventory_status",
+        "Type": "string",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "16"
+        }
+      },
+      {
+        "Name": "prior_status",
+        "Type": "string",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "17"
+        }
+      },
+      {
+        "Name": "inventory_pct",
+        "Type": "decimal(38,6)",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "18"
+        }
+      },
+      {
+        "Name": "asset_growth_pct",
+        "Type": "decimal(38,6)",
+        "Parameters": {
+          "iceberg.field.optional": "true",
+          "iceberg.field.current": "true",
+          "iceberg.field.id": "19"
+        }
+      }
+    ],
+    "Location": "s3://warehouse/public_company_finance/gold_retailer_financials",
+    "Compressed": false,
+    "NumberOfBuckets": 0,
+    "SortColumns": [],
+    "StoredAsSubDirectories": false
+  },
+  "TableType": "EXTERNAL_TABLE",
+  "Parameters": {
+    "metadata_location": "s3://warehouse/public_company_finance/gold_retailer_financials/metadata/00000-c0056449-fab9-4312-b55d-b4c58fdb6626.metadata.json",
+    "table_type": "ICEBERG"
+  },
+  "IsRegisteredWithLakeFormation": false,
+  "VersionId": "0"
+}
